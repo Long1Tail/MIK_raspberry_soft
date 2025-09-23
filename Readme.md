@@ -1,9 +1,9 @@
 Как пользоваться этим проектом.
 
-Шаг 1. Прошивка Raspberry Pi.
+# Шаг 1. Прошивка Raspberry Pi.
 
-Windows: 
-Установите Raspberry Pi Imager с официального сайта https://www.raspberrypi.com/software/
+## Windows: 
+Установите Raspberry Pi Imager [с официального сайта](https://www.raspberrypi.com/software/)
 
 Извлеките карту памяти из Raspberry Pi, подключите к  компьютеру
 
@@ -14,7 +14,8 @@ Windows:
 
 После завершения процесса откройте корневую директорию карты памяти, раздел - boot. Добавьте файл shh (без расширения, просто ssh).
 
-Linux (Ubuntu):
+## Linux (Ubuntu):
+
 Установите Raspberry Pi Imager и запустите
 
 
@@ -36,13 +37,17 @@ sudo rpi-manager
 ```shell
 sudo touch ssh
 ```
-Шаг 2. Подключение к Raspberry Pi.  
+# Шаг 2. Подключение к Raspberry Pi.  
 
 Вставьте карту памяти в Raspberry Pi, запустите её. Подключитель к Wi-Fi. С ПК подключитель к тому-же Wi-Fi найдите IP Raspberry Pi
 
-На Windows это можно сделать через приложение Advanced IP scanner. Вот ссылка на его скачивание https://www.advanced-ip-scanner.com/
+## Windows:
 
-На линукс это можно сделать коммандами 
+На Windows это можно сделать через приложение [Advanced IP scanner](https://www.advanced-ip-scanner.com/)
+
+## Linux:
+
+На Linux это можно сделать коммандами 
 ```shell
 sudo apt install nmap
 nmap -sP 192.168.1.0/24
@@ -65,13 +70,13 @@ ssh <ip> -l <login>
 
 Введите пароль, который вы указали при прошивке
 
-Шаг 3. Запуск трансляции с камеры и подключение к ней с ПК
+# Шаг 3. Запуск трансляции с камеры и подключение к ней с ПК
 
 На данном этапе у вас должен быть уже открыт терминал с SSH-подключением к Raspberry pi. Обозначим его как терминал-1
 
 Откройте ещё один терминал, (пусть будет терминал-2)
 
-Комманды в терминал-1:
+### Комманды в терминал-1:
 
 ```shell
 git clone https://github.com/Long1Tail/MIK_raspberry_soft.git
@@ -80,10 +85,11 @@ sudo chmod  +x prepare.sh
 sudo ./prepare.sh
 python server.py
 ```
+### Комманды в терминал-2: 
 
-Windows:
+## Windows:
 
-Комманды в терминал-2: 
+
 
 ```shell
 git clone https://github.com/Long1Tail/MIK_raspberry_soft.git
@@ -92,7 +98,7 @@ prepare.bat
 python client.py <ip_Raspberry_Pi>
 ```
 
-Linux:
+## Linux:
 ```bash
 git clone https://github.com/Long1Tail/MIK_raspberry_soft.git
 cd MIK_raspberry_soft/client-ubuntu
@@ -102,25 +108,25 @@ python client.py <ip_Raspberry_Pi>
 ```
 
 
-При повторных запусках:
+# При повторных запусках:
 
-Терминал-1:
+### Терминал-1:
 ```shell
 cd MIK_raspberry_soft/server # Если не находитесь в нужной директории
 source /bin/activate
 python server.py
 ```
 
-Терминал-2:
+### Терминал-2:
 
-Windows:
+## Windows:
 ```shell
 cd MIK_raspberry_soft/client-windows
 /Scripts/activate.bat
 python client.py <ip_Raspberry_pi>
 ```
 
-Linux:
+## Linux:
 ```shell
 cd MIK_raspberry_soft/client-ubuntu
 source /bin/activate
