@@ -134,4 +134,4 @@ python client.py
 ```
 
 
-Если вы нашли баг или что-то не работает - пишите в https://github.com/Long1Tail/MIK_raspberry_soft/issues
+Если вы нашли баг или что-то не работает - пишите в [раздел issue](https://github.com/Long1Tail/MIK_raspberry_soft/issues)
