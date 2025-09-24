@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-
 import sys
 sys.path.insert(0, '/home/pi/ArduCam/lib/python3.11/site-packages')
 try:
@@ -26,19 +23,17 @@ class ToFCameraServer:
         self.clients = []
         self.lock = threading.Lock()
 
-        # Инициализация камеры
+
         self.init_camera()
 
     def init_camera(self):
         try:
             self.camera = ac.ArducamCamera()
 
-            # Инициализация камеры (CSI, DEPTH mode, device 0)
             if self.camera.init(ac.TOFConnect.CSI, ac.TOFOutput.DEPTH, 0) != 0:
                 print("Cam init error")
                 sys.exit(-1)
 
-            # Запуск камеры
             if self.camera.start() != 0:
                 print("Cam start error")
                 sys.exit(-1)
@@ -54,32 +49,24 @@ class ToFCameraServer:
             return None
 
         try:
-            # Запрос кадра (таймаут 200мс)
             frame = self.camera.requestFrame(200)
 
             if frame is not None:
-                # Получение данных глубины и амплитуды
                 depth_data = frame.getDepthData()
                 amplitude_data = frame.getAmplitudeData()
 
-                # Обработка данных
                 depth_data = np.nan_to_num(depth_data)
 
-                # Нормализация амплитуды
                 amplitude_data[amplitude_data <= 30] = 0
                 amplitude_data[amplitude_data > 30] = 255
 
-                # Нормализация глубины для визуализации
                 depth_normalized = (1 - (depth_data / 2)) * 255
                 depth_normalized = np.clip(depth_normalized, 0, 255)
 
-                # Создание результирующего изображения
                 result_frame = depth_normalized.astype(np.uint8) & amplitude_data.astype(np.uint8)
 
-                # Освобождение кадра
                 self.camera.releaseFrame(frame)
 
-                # Возвращаем данные в удобном формате
                 frame_data = {
                     'depth': depth_data,
                     'amplitude': amplitude_data,
@@ -103,22 +90,15 @@ class ToFCameraServer:
 
         try:
             while self.running:
-                # Захват кадра
                 frame_data = self.capture_frame()
 
                 if frame_data is not None:
-                    # Сериализация данных
                     data = pickle.dumps(frame_data)
 
-                    # Отправка размера данных
                     size = len(data)
                     client_socket.sendall(struct.pack('!I', size))
 
-                    # Отправка данных
                     client_socket.sendall(data)
-
-                    # Небольшая пауза для контроля FPS
-                    time.sleep(1/30)  # ~30 FPS
                 else:
                     time.sleep(0.1)
 
@@ -175,7 +155,6 @@ class ToFCameraServer:
                     pass
             self.clients.clear()
 
-        # Остановка камеры
         if self.camera:
             self.camera.stop()
 

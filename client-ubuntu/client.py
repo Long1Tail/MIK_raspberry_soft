@@ -1,10 +1,3 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Клиент для получения данных с Arducam ToF камеры
-Для Ubuntu 24.04
-"""
-
 import socket
 import struct
 import pickle
